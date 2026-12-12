@@ -1,0 +1,11 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+blob-report/
+coverage/
+*.local.json
+*.db
+.DS_Store
+.vscode/
+.idea/

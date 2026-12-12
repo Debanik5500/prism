@@ -1,0 +1,35 @@
+{
+  "name": "prism",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prism: offline CPU effects graph editor for procedural images",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5201 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5201 --strictPort",
+    "start": "npm run build && npm run preview",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "reset:samples": "node scripts/reset-samples.mjs"
+  },
+  "dependencies": {
+    "idb": "^8.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fake-indexeddb": "^6.2.9",
+    "pngjs": "^7.0.0",
+    "typescript": "~5.9",
+    "vite": "^8.4.2",
+    "vitest": "^4.1.12"
+  }
+}

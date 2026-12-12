@@ -1,0 +1,23 @@
+{
+  "format": "prism-graph",
+  "version": 1,
+  "name": "Sunset Poster",
+  "size": { "width": 512, "height": 512 },
+  "nodes": [
+    { "id": "g1", "kind": "gradient", "label": "Sky", "x": 40, "y": 40,
+      "params": { "colorA": "#ff7a18", "colorB": "#af002d", "angle": 90 } },
+    { "id": "n1", "kind": "noise", "label": "Grain", "x": 40, "y": 300,
+      "params": { "seed": 7, "scale": 48 } },
+    { "id": "b1", "kind": "blur", "label": "Soft grain", "x": 280, "y": 300,
+      "params": { "radius": 6 } },
+    { "id": "bl1", "kind": "blend", "label": "Grain over sky", "x": 520, "y": 120,
+      "params": { "mode": "screen", "opacity": 0.25 } },
+    { "id": "out1", "kind": "output", "label": "Poster", "x": 760, "y": 120, "params": {} }
+  ],
+  "edges": [
+    { "id": "e1", "from": "g1", "to": "bl1", "input": "base" },
+    { "id": "e2", "from": "n1", "to": "b1", "input": "in" },
+    { "id": "e3", "from": "b1", "to": "bl1", "input": "top" },
+    { "id": "e4", "from": "bl1", "to": "out1", "input": "in" }
+  ]
+}

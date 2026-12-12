@@ -1,0 +1,23 @@
+{
+  "format": "prism-graph",
+  "version": 1,
+  "name": "Tinted Noise Texture",
+  "size": { "width": 384, "height": 384 },
+  "nodes": [
+    { "id": "s2", "kind": "solid", "label": "Base tint", "x": 40, "y": 40,
+      "params": { "color": "#2a6f97", "alpha": 1 } },
+    { "id": "n2", "kind": "noise", "label": "Cloud noise", "x": 40, "y": 260,
+      "params": { "seed": 42, "scale": 24 } },
+    { "id": "t2", "kind": "transform", "label": "Turn and zoom", "x": 280, "y": 260,
+      "params": { "dx": 0, "dy": 0, "scale": 1.2, "rotation": 15 } },
+    { "id": "bl2", "kind": "blend", "label": "Noise over tint", "x": 520, "y": 120,
+      "params": { "mode": "screen", "opacity": 0.6 } },
+    { "id": "out2", "kind": "output", "label": "Texture", "x": 760, "y": 120, "params": {} }
+  ],
+  "edges": [
+    { "id": "e1", "from": "s2", "to": "bl2", "input": "base" },
+    { "id": "e2", "from": "n2", "to": "t2", "input": "in" },
+    { "id": "e3", "from": "t2", "to": "bl2", "input": "top" },
+    { "id": "e4", "from": "bl2", "to": "out2", "input": "in" }
+  ]
+}

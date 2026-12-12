@@ -1,0 +1,26 @@
+{
+  "format": "prism-graph",
+  "version": 1,
+  "name": "Framed Image Collage",
+  "size": { "width": 512, "height": 512 },
+  "nodes": [
+    { "id": "s3", "kind": "solid", "label": "Paper", "x": 40, "y": 40,
+      "params": { "color": "#f4efe6", "alpha": 1 } },
+    { "id": "im3", "kind": "image", "label": "Badge (synthetic)", "x": 40, "y": 300,
+      "params": { "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACRElEQVR4AcXBoY5cZQCA0XMnV3wSiaysbBCkQRCCQCAQCAQCgSANokFeufKXm6qmopkgEBUVCERFQxANQZA+Qh+hEncRm012u8PMbJdkz5nYCiGEEEIIIYQQQgghhBBCCCGEEMIst2qWWzXLda32m1zDLMdaHWd1ZnKEWQ5ZvZ/Vmckes+yz2uHR42GXpw8WO6yY/IfJ/a0QQgixhhDCs9PhGM9/WoQQQkwhhBAmn22FEEKsIYQXY3gfL5dFCCGmEEKYZa8XJ8O7Hp4sQggh/HgyXPT5GF6dLPbZCCGErELIFT+MhRBCCPF0LK4IIWQVQoiNEEIIIf5Yhou+O10IIYQQQvxyurjok2UQQgghxEYIIasQcsk3jxdCCCGEEEI8f7y4JISQVQixEUIIIf56MJz7arsQQgghhBBCiN+2i3MfPRiEEEKIWQ7LzWWnWQ7LzWWnWQ7LzWWnWQ7LzWWnWQ7LzWWnjRBCCPHx68W5X+8PQgghhBBCCPHl/eHc368XQgghxEYIIZMQcsmze4MQQgghhBBf3xsuCSFkEkJshBBCCPHpm8VFP98dhBBCCCG+vTtc9OrNQgghhBAbIYSQSQi54smdQQghhPj+znBFCCGTEELMstcXbxcvPhguevThcIyXbxdlr8nvWyGEEGINIYRnDcd4/s8ihBBiCiGEMPlzK4QQQog1hBDCE8MuTy1CCCHEFEIIIcyyz4TVOx5ahBBCyE6TPWY5ZHJmdT2TI8xyrMmZ1X6Ta5jluib/o1lu1Sy36l++JmOjXVtT/AAAAABJRU5ErkJggg==" } },
+    { "id": "t3", "kind": "transform", "label": "Enlarge and tilt", "x": 280, "y": 300,
+      "params": { "dx": 0, "dy": -20, "scale": 0.35, "rotation": -12 } },
+    { "id": "b3", "kind": "blur", "label": "Soft edge", "x": 520, "y": 300,
+      "params": { "radius": 2 } },
+    { "id": "bl3", "kind": "blend", "label": "Badge on paper", "x": 520, "y": 120,
+      "params": { "mode": "normal", "opacity": 1 } },
+    { "id": "out3", "kind": "output", "label": "Collage", "x": 760, "y": 120, "params": {} }
+  ],
+  "edges": [
+    { "id": "e1", "from": "s3", "to": "bl3", "input": "base" },
+    { "id": "e2", "from": "im3", "to": "t3", "input": "in" },
+    { "id": "e3", "from": "t3", "to": "b3", "input": "in" },
+    { "id": "e4", "from": "b3", "to": "bl3", "input": "top" },
+    { "id": "e5", "from": "bl3", "to": "out3", "input": "in" }
+  ]
+}
